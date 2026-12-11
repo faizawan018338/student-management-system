@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101828">
+<title>StudentHub | Student Management</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+:root{--ink:#172033;--muted:#778198;--line:#e8ecf2;--bg:#f5f7fb;--nav:#111b2e;--blue:#4169e1;--blue2:#3154c8;--green:#159b72;--red:#d84b59;--shadow:0 8px 28px rgba(25,39,68,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px}button,input{font:inherit}button{cursor:pointer}
+.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:250px;background:var(--nav);color:#fff;padding:27px 18px;display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;padding:0 10px 36px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#6e8cff,#3e5bd1);display:grid;place-items:center;font-size:19px;font-weight:800;box-shadow:0 5px 14px #3454c955}.brand-name{font:800 17px 'Plus Jakarta Sans';letter-spacing:-.5px}.brand-name small{display:block;font:500 10px 'DM Sans';color:#9caac2;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+.nav-label{font-size:10px;font-weight:700;letter-spacing:1.5px;color:#77869f;padding:0 12px;margin:0 0 12px}.nav-item{display:flex;align-items:center;gap:13px;color:#aebbd0;text-decoration:none;padding:12px 13px;border-radius:9px;margin:3px 0;font-weight:500}.nav-item.active{background:#263b62;color:white}.nav-icon{width:20px;text-align:center;font-size:16px}.sidebar-bottom{margin-top:auto;border-top:1px solid #2a3549;padding:19px 10px 0;color:#8d9bb2;font-size:12px;line-height:1.7}
+.main{margin-left:250px;min-height:100vh}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 42px}.crumb{color:var(--muted);font-size:13px}.crumb strong{color:var(--ink);font-weight:600}.top-right{display:flex;align-items:center;gap:18px}.status{display:flex;align-items:center;gap:7px;color:#5f6b80;font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:#20b486;box-shadow:0 0 0 3px #20b48620}.avatar{width:36px;height:36px;border-radius:50%;background:#e8edff;color:#3d5bc5;display:grid;place-items:center;font-weight:700}
+.content{max-width:1440px;margin:0 auto;padding:34px 42px 50px}.page-heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:27px}.eyebrow{color:var(--blue);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}.page-heading h1{font:800 27px 'Plus Jakarta Sans';letter-spacing:-.8px;margin:0}.page-heading p{color:var(--muted);margin:7px 0 0;font-size:13px}.primary{border:0;border-radius:8px;background:var(--blue);color:white;padding:11px 17px;font-weight:600;box-shadow:0 4px 10px #4169e133;transition:.2s}.primary:hover{background:var(--blue2);transform:translateY(-1px)}.primary .plus{font-size:17px;vertical-align:-1px;margin-right:7px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-bottom:25px}.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:19px 21px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between}.stat-label{color:var(--muted);font-size:12px;font-weight:600}.stat-value{font:800 27px 'Plus Jakarta Sans';margin-top:8px;letter-spacing:-1px}.stat-note{font-size:11px;color:#8792a6;margin-top:4px}.stat-icon{width:43px;height:43px;border-radius:12px;display:grid;place-items:center;font-size:19px}.ic-blue{background:#edf1ff;color:#4565d8}.ic-green{background:#e8f7f1;color:#159b72}.ic-orange{background:#fff3e8;color:#e18a3c}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:21px 23px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.panel-title{font:700 15px 'Plus Jakarta Sans'}.panel-sub{font-size:12px;color:var(--muted);margin-top:5px}.tools{display:flex;gap:10px;align-items:center}.search-wrap{position:relative}.search-wrap span{position:absolute;left:12px;top:9px;color:#9aa4b5;font-size:15px}.search{width:250px;border:1px solid #e2e7ef;border-radius:8px;padding:10px 12px 10px 35px;outline:none;color:var(--ink);background:#fbfcfe}.search:focus,input:focus{border-color:#8ca2f5!important;box-shadow:0 0 0 3px #4169e116}.count{font-size:12px;color:var(--muted);padding:0 23px 13px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:700px}thead th{text-align:left;background:#fafbfe;color:#8993a6;font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:700;padding:13px 22px;border-bottom:1px solid var(--line)}tbody td{padding:15px 22px;border-bottom:1px solid #f0f2f6;color:#566176;font-size:13px}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#fbfcff}.student-cell{display:flex;align-items:center;gap:11px}.student-avatar{width:34px;height:34px;border-radius:10px;background:#edf1ff;color:#4565d8;display:grid;place-items:center;font-weight:700;font-size:12px;flex-shrink:0}.student-name{font-weight:600;color:#263148}.student-email{font-size:11px;color:#929bad;margin-top:3px}.course-pill{display:inline-block;background:#f0f3fa;color:#53627d;border-radius:20px;padding:5px 10px;font-size:11px;font-weight:600}.id-cell{color:#9aa4b5;font-weight:600}.actions{display:flex;gap:7px}.action{border:1px solid #e6eaf1;background:white;border-radius:7px;padding:6px 9px;color:#64718a;font-size:11px;font-weight:600}.action:hover{border-color:#b9c7fa;color:var(--blue);background:#f8f9ff}.action.delete:hover{color:var(--red);border-color:#f2c5ca;background:#fffafa}
+.empty{text-align:center;padding:48px 20px;color:#8b95a7}.empty-icon{font-size:30px;margin-bottom:10px}.empty strong{display:block;color:#354158;font-size:14px;margin-bottom:5px}.empty p{margin:0;font-size:12px}
+.modal-backdrop{position:fixed;inset:0;background:#10182880;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}.modal-backdrop.show{display:flex}.modal{width:min(100%,520px);background:#fff;border-radius:15px;box-shadow:0 25px 70px #10182840;overflow:hidden;animation:rise .18s ease}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.modal-head{padding:22px 25px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h2{font:700 17px 'Plus Jakarta Sans';margin:0}.modal-head p{margin:5px 0 0;color:var(--muted);font-size:12px}.close{border:0;background:#f2f4f8;color:#6e788c;width:30px;height:30px;border-radius:8px;font-size:18px}.form-body{padding:23px 25px}.field{margin-bottom:16px}.field label{display:block;font-size:12px;font-weight:600;color:#46536a;margin-bottom:7px}.field input{width:100%;border:1px solid #dfe4ed;border-radius:8px;padding:11px 12px;outline:none;color:var(--ink);background:#fff}.field input::placeholder{color:#adb5c3}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;padding:16px 25px;background:#fafbfc;border-top:1px solid var(--line)}.secondary{border:1px solid #dfe4ed;background:white;color:#667187;border-radius:8px;padding:10px 16px;font-weight:600}.toast{position:fixed;right:25px;bottom:25px;padding:13px 17px;border-radius:9px;background:#172b4d;color:white;box-shadow:0 8px 25px #10182830;display:none;z-index:30;font-size:13px}.toast.show{display:block;animation:rise .2s}.toast.error{background:#a93242}
+@media(max-width:900px){.sidebar{width:210px}.main{margin-left:210px}.topbar{padding:0 25px}.content{padding:28px 25px}.stats{gap:10px}.stat{padding:16px}.search{width:210px}}
+@media(max-width:650px){.sidebar{position:static;width:auto;height:auto;padding:13px 17px;flex-direction:row;align-items:center}.brand{padding:0}.brand-mark{width:34px;height:34px}.brand-name{font-size:15px}.sidebar nav,.sidebar-bottom{display:none}.main{margin:0}.topbar{height:55px;padding:0 18px}.content{padding:24px 15px 35px}.page-heading{align-items:flex-start;gap:14px;flex-direction:column}.page-heading h1{font-size:23px}.stats{grid-template-columns:1fr;gap:10px}.stat{padding:14px 17px}.stat-value{font-size:23px}.panel-head{align-items:flex-start;gap:15px;flex-direction:column;padding:18px}.tools,.search-wrap{width:100%}.search{width:100%}.count{padding:0 18px 12px}.form-grid{grid-template-columns:1fr;gap:0}.modal-head,.form-body{padding-left:19px;padding-right:19px}.modal-actions{padding:14px 19px}.status{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">S</div><div class="brand-name">StudentHub<small>Management Portal</small></div></div>
+  <nav>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav-item active" href="#"><span class="nav-icon">▦</span> Dashboard</a>
+    <a class="nav-item" href="#student-records"><span class="nav-icon">♙</span> Students</a>
+  </nav>
+  <div class="sidebar-bottom">Student Management System<br>Version {{ version }} · Academic workspace</div>
+</aside>
+<section class="main">
+  <header class="topbar">
+    <div class="crumb">Workspace <span style="padding:0 8px;color:#c1c8d3">/</span> <strong>Dashboard</strong></div>
+    <div class="top-right"><div class="status"><span class="dot"></span> System operational</div><div class="avatar">A</div></div>
+  </header>
+  <main class="content">
+    <div class="page-heading">
+      <div><div class="eyebrow">Overview</div><h1>Student Dashboard</h1><p>Manage student records and keep your academic information organised.</p></div>
+      <button class="primary" id="openAdd"><span class="plus">＋</span>Add New Student</button>
+    </div>
+    <section class="stats">
+      <div class="stat"><div><div class="stat-label">Total Students</div><div class="stat-value" id="totalCount">—</div><div class="stat-note">Registered student records</div></div><div class="stat-icon ic-blue">♙</div></div>
+      <div class="stat"><div><div class="stat-label">Courses Represented</div><div class="stat-value" id="courseCount">—</div><div class="stat-note">Unique courses in records</div></div><div class="stat-icon ic-green">▤</div></div>
+      <div class="stat"><div><div class="stat-label">Average Age</div><div class="stat-value" id="averageAge">—</div><div class="stat-note">Across all registered students</div></div><div class="stat-icon ic-orange">◷</div></div>
+    </section>
+    <section class="panel" id="student-records">
+      <div class="panel-head"><div><div class="panel-title">Student Directory</div><div class="panel-sub">View, search and manage all registered students.</div></div>
+        <div class="tools"><div class="search-wrap"><span>⌕</span><input class="search" id="searchInput" type="search" placeholder="Search students..." aria-label="Search students"></div></div>
+      </div>
+      <div class="count" id="recordCount">Loading records…</div>
+      <div class="table-wrap"><table><thead><tr><th>Student</th><th>Student ID</th><th>Course</th><th>Age</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </section>
+  </main>
+</section>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head"><div><h2 id="modalTitle">Add new student</h2><p>Enter the student details below to create a record.</p></div><button class="close" id="closeModal" aria-label="Close">×</button></div>
+    <form id="studentForm">
+      <div class="form-body">
+        <input type="hidden" id="sid">
+        <div class="field"><label for="name">Full name</label><input id="name" name="name" placeholder="e.g. Ali Khan" autocomplete="name" required maxlength="100"></div>
+        <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="e.g. ali@example.com" autocomplete="email" required maxlength="150"></div>
+        <div class="form-grid">
+          <div class="field"><label for="course">Course / Programme</label><input id="course" name="course" placeholder="e.g. BS Computer Science" required maxlength="100"></div>
+          <div class="field"><label for="age">Age</label><input id="age" name="age" type="number" min="1" max="120" placeholder="e.g. 21" required></div>
+        </div>
+      </div>
+      <div class="modal-actions"><button type="button" class="secondary" id="cancelBtn">Cancel</button><button type="submit" class="primary" id="saveBtn">Save Student</button></div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const $ = id => document.getElementById(id);
+let students = [];
+let toastTimer;
+function showToast(message, error=false){const t=$('toast');t.textContent=message;t.className='toast show'+(error?' error':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.className='toast',3200)}
+function initials(name){return String(name||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()}
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function updateStats(list){$('totalCount').textContent=list.length;$('courseCount').textContent=new Set(list.map(s=>String(s.course).toLowerCase())).size;$('averageAge').textContent=list.length?(list.reduce((n,s)=>n+Number(s.age),0)/list.length).toFixed(1):'—'}
+function render(){
+ const q=$('searchInput').value.trim().toLowerCase();
+ const filtered=students.filter(s=>[s.id,s.name,s.email,s.course,s.age].some(v=>String(v).toLowerCase().includes(q)));
+ $('recordCount').textContent=`Showing ${filtered.length} of ${students.length} student${students.length===1?'':'s'}`;
+ $('rows').innerHTML=filtered.length?filtered.map(s=>`<tr>
+ <td><div class="student-cell"><div class="student-avatar">${escapeHtml(initials(s.name))}</div><div><div class="student-name">${escapeHtml(s.name)}</div><div class="student-email">${escapeHtml(s.email)}</div></div></div></td>
+ <td class="id-cell">STU-${String(s.id).padStart(4,'0')}</td><td><span class="course-pill">${escapeHtml(s.course)}</span></td><td>${escapeHtml(s.age)} yrs</td>
+ <td><div class="actions"><button class="action" data-action="edit" data-id="${s.id}">Edit</button><button class="action delete" data-action="delete" data-id="${s.id}">Delete</button></div></td></tr>`).join(''):`<tr><td colspan="5"><div class="empty"><div class="empty-icon">${q?'⌕':'♙'}</div><strong>${q?'No matching students':'No student records yet'}</strong><p>${q?'Try another name, email, course or ID.':'Add your first student to get started.'}</p></div></td></tr>`;
+}
+async function loadStudents(){
+ $('rows').innerHTML='<tr><td colspan="5"><div class="empty">Loading student records…</div></td></tr>';
+ try{const res=await fetch('/api/students');if(!res.ok)throw new Error('Could not load student records.');students=await res.json();updateStats(students);render()}
+ catch(err){$('recordCount').textContent='Unable to load records';$('rows').innerHTML='<tr><td colspan="5"><div class="empty"><strong>Could not connect to the server</strong><p>Please refresh the page and try again.</p></div></td></tr>';showToast(err.message,true)}
+}
+function openModal(student=null){
+ $('studentForm').reset();$('sid').value=student?student.id:'';
+ $('modalTitle').textContent=student?'Update student details':'Add new student';
+ $('saveBtn').textContent=student?'Save Changes':'Save Student';
+ $('name').value=student?.name||'';$('email').value=student?.email||'';$('course').value=student?.course||'';$('age').value=student?.age||'';
+ $('modalBackdrop').classList.add('show');setTimeout(()=>$('name').focus(),50)
+}
+function closeModal(){$('modalBackdrop').classList.remove('show')}
+$('openAdd').addEventListener('click',()=>openModal());
+$('closeModal').addEventListener('click',closeModal);$('cancelBtn').addEventListener('click',closeModal);
+$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+$('searchInput').addEventListener('input',render);
+$('studentForm').addEventListener('submit',async e=>{
+ e.preventDefault();const id=$('sid').value;
+ const body={name:$('name').value.trim(),email:$('email').value.trim(),course:$('course').value.trim(),age:$('age').value};
+ const button=$('saveBtn');button.disabled=true;button.textContent='Saving…';
+ try{const res=await fetch(id?`/api/students/${id}`:'/api/students',{method:id?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await res.json();
+ if(!res.ok)throw new Error(data.error||'Unable to save student.');
+ closeModal();showToast(id?'Student details updated successfully.':'Student added successfully.');await loadStudents()
+ }catch(err){showToast(err.message,true)}
+ finally{button.disabled=false;button.textContent=id?'Save Changes':'Save Student'}
+});
+$('rows').addEventListener('click',async e=>{
+ const button=e.target.closest('button[data-action]');if(!button)return;
+ const id=Number(button.dataset.id),action=button.dataset.action,student=students.find(s=>s.id===id);if(!student)return;
+ if(action==='edit'){openModal(student);return}
+ if(action==='delete'){
+  if(!confirm(`Delete ${student.name}'s record? This action cannot be undone.`))return;
+  button.disabled=true;
+  try{const res=await fetch(`/api/students/${id}`,{method:'DELETE'});const data=await res.json();if(!res.ok)throw new Error(data.error||'Unable to delete student.');showToast('Student record deleted.');await loadStudents()}
+  catch(err){showToast(err.message,true);button.disabled=false}
+ }
+});
+loadStudents();
+</script>
+</body>
+</html>

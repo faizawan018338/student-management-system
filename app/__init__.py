@@ -74,10 +74,18 @@ def create_app(db_path=None):
         row = db.execute("SELECT * FROM students WHERE id = ?", (cur.lastrowid,)).fetchone()
         return jsonify(dict(row)), 201
 
-    # READ ALL
+    # READ ALL (optional search: /api/students?q=ali)
     @app.route("/api/students", methods=["GET"])
     def list_students():
-        rows = get_db().execute("SELECT * FROM students ORDER BY id").fetchall()
+        q = request.args.get("q", "").strip()
+        if q:
+            like = f"%{q}%"
+            rows = get_db().execute(
+                "SELECT * FROM students WHERE name LIKE ? OR course LIKE ? ORDER BY id",
+                (like, like),
+            ).fetchall()
+        else:
+            rows = get_db().execute("SELECT * FROM students ORDER BY id").fetchall()
         return jsonify([dict(r) for r in rows])
 
     # READ ONE

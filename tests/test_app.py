@@ -54,3 +54,12 @@ def test_duplicate_email_rejected(client):
 def test_missing_field_rejected(client):
     r = client.post("/api/students", json={"name": "NoEmail"})
     assert r.status_code == 400
+
+
+def test_search_students(client):
+    client.post("/api/students", json=STUDENT)
+    client.post("/api/students", json={**STUDENT, "email": "sara@example.com", "name": "Sara"})
+    r = client.get("/api/students?q=sara")
+    assert r.status_code == 200
+    assert len(r.get_json()) == 1
+    assert r.get_json()[0]["name"] == "Sara"

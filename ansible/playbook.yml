@@ -1,0 +1,50 @@
+---
+- name: Configure environment for Student Management System
+  hosts: local
+  vars:
+    app_name: student-app
+    app_version: "1.0"
+    app_port: 5000
+    app_env_dir: "{{ ansible_facts['env']['HOME'] }}/student-app-env"
+    project_root: "{{ playbook_dir }}/.."
+
+  tasks:
+    - name: Install system dependencies
+      become: true
+      ansible.builtin.apt:
+        name:
+          - git
+          - curl
+          - python3-venv
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+      tags: packages
+
+    - name: Create application directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - "{{ app_env_dir }}"
+        - "{{ app_env_dir }}/data"
+        - "{{ app_env_dir }}/logs"
+
+    - name: Configure application environment file
+      ansible.builtin.template:
+        src: app.env.j2
+        dest: "{{ app_env_dir }}/app.env"
+        mode: "0644"
+
+    - name: Install Python dependencies in a virtualenv
+      ansible.builtin.pip:
+        requirements: "{{ project_root }}/requirements.txt"
+        virtualenv: "{{ app_env_dir }}/venv"
+        virtualenv_command: python3 -m venv
+
+    - name: Verify application by running tests
+      ansible.builtin.command: "{{ app_env_dir }}/venv/bin/pytest -q"
+      args:
+        chdir: "{{ project_root }}"
+      changed_when: false
